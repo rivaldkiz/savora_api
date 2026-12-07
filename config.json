@@ -1,0 +1,40 @@
+{
+    "listeners": [
+        {
+            "address": "127.0.0.1",
+            "port": 8080,
+            "https": false
+        }
+    ],
+    "db_clients": [
+        {
+            "name": "default",
+            "rdbms": "mysql",
+            "host": "127.0.0.1",
+            "port": 3306,
+            "dbname": "savora",
+            "user": "root",
+            "passwd": "",
+            "is_fast": false,
+            "number_of_connections": 5,
+            "timeout": -1.0,
+            "client_encoding": "utf8mb4"
+        }
+    ],
+    "app": {
+        "number_of_threads": 1,
+        "enable_session": true,
+        "session_timeout": 86400,
+        "document_root": "./public",
+        "use_implicit_page": false,
+        "log": {
+            "use_spdlog": false,
+            "log_level": "INFO",
+            "display_local_time": true
+        },
+        "run_as_daemon": false,
+        "client_max_body_size": "10M"
+    },
+    "plugins": [],
+    "custom_config": {}
+}

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\franc\Desktop\savora_api\build\CMakeFiles\1b186ae4b3962c2c6f7b5cf84f15345a\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{407C41D4-6D74-3A06-81E8-32ABFB4919FA}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
