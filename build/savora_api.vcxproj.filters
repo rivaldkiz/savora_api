@@ -7,6 +7,18 @@
     <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\AuthController.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\BienController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\ClientController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\TicketController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\filters\AuthFilter.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Abonnement.cc">
       <Filter>Source Files</Filter>
     </ClCompile>

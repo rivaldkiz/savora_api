@@ -1,0 +1,132 @@
+#pragma once
+#include <drogon/drogon.h>
+#include <json/json.h>
+#include <string>
+
+/**
+ * Outils
+ * Fonctions communes aux contrôleurs : réponses d'erreur, lecture du JSON reçu,
+ * notifications et journal d'audit.
+ */
+namespace Outils
+{
+    using namespace drogon;
+
+    // Réponse d'erreur : { "message": "..." }
+    inline HttpResponsePtr erreur(HttpStatusCode code, const std::string &message)
+    {
+        Json::Value corps;
+        corps["message"] = message;
+        auto resp = HttpResponse::newHttpJsonResponse(corps);
+        resp->setStatusCode(code);
+        return resp;
+    }
+
+    // Erreur de validation : { message, errors: { champ: "..." } } (code 422)
+    inline HttpResponsePtr erreurValidation(const Json::Value &erreurs)
+    {
+        Json::Value corps;
+        corps["message"] = "Veuillez corriger les champs en erreur.";
+        corps["errors"] = erreurs;
+        auto resp = HttpResponse::newHttpJsonResponse(corps);
+        resp->setStatusCode(k422UnprocessableEntity);
+        return resp;
+    }
+
+    // Erreur de base de données : on logue la cause et on répond 500
+    inline void erreurServeur(const std::function<void(const HttpResponsePtr &)> &callback,
+                              const orm::DrogonDbException &e)
+    {
+        LOG_ERROR << e.base().what();
+        callback(erreur(k500InternalServerError, "Erreur serveur."));
+    }
+
+    // Identifiant de l'utilisateur connecté (le filtre AuthFilter garantit qu'il existe)
+    inline uint64_t idUtilisateur(const HttpRequestPtr &req)
+    {
+        return req->session()->get<uint64_t>("user_id");
+    }
+
+    // Lit un texte du JSON reçu, sans espaces au début ni à la fin ("" si absent)
+    inline std::string texte(const Json::Value &json, const char *cle)
+    {
+        const Json::Value &v = json[cle];
+        if (!v.isString())
+            return "";
+        std::string s = v.asString();
+        auto debut = s.find_first_not_of(" \t\r\n");
+        if (debut == std::string::npos)
+            return "";
+        auto fin = s.find_last_not_of(" \t\r\n");
+        return s.substr(debut, fin - debut + 1);
+    }
+
+    // Lit un identifiant du JSON reçu (0 si absent, null ou invalide)
+    inline uint64_t entier(const Json::Value &json, const char *cle)
+    {
+        const Json::Value &v = json[cle];
+        return v.isUInt64() ? v.asUInt64() : 0;
+    }
+
+    inline std::string enJson(const Json::Value &v)
+    {
+        Json::StreamWriterBuilder b;
+        b["indentation"] = "";
+        return Json::writeString(b, v);
+    }
+
+    // Notification pour un utilisateur
+    inline void notifier(uint64_t utilisateurId,
+                         const std::string &titre,
+                         const std::string &message,
+                         const std::string &type,
+                         const std::string &lien = "")
+    {
+        app().getDbClient()->execSqlAsync(
+            "INSERT INTO NOTIFICATION (utilisateur_id, titre, message, type, lien) "
+            "VALUES (?, ?, ?, ?, NULLIF(?, ''))",
+            [](const orm::Result &) {},
+            [](const orm::DrogonDbException &e)
+            { LOG_ERROR << "Notification : " << e.base().what(); },
+            utilisateurId, titre, message, type, lien);
+    }
+
+    // Notification pour l'équipe SAV d'une entreprise (admins et agents actifs)
+    inline void notifierEquipe(uint64_t entrepriseId,
+                               uint64_t exclureUtilisateurId,
+                               const std::string &titre,
+                               const std::string &message,
+                               const std::string &type,
+                               const std::string &lien = "")
+    {
+        app().getDbClient()->execSqlAsync(
+            "INSERT INTO NOTIFICATION (utilisateur_id, titre, message, type, lien) "
+            "SELECT m.utilisateur_id, ?, ?, ?, NULLIF(?, '') "
+            "FROM MEMBRE_ENTREPRISE m "
+            "WHERE m.entreprise_id = ? AND m.statut = 'ACTIF' "
+            "AND m.role IN ('ADMIN_ENTREPRISE', 'AGENT_SAV') AND m.utilisateur_id <> ?",
+            [](const orm::Result &) {},
+            [](const orm::DrogonDbException &e)
+            { LOG_ERROR << "Notification équipe : " << e.base().what(); },
+            titre, message, type, lien, entrepriseId, exclureUtilisateurId);
+    }
+
+    // Journal d'audit (entrepriseId = 0 si l'action n'est liée à aucune entreprise)
+    inline void audit(const HttpRequestPtr &req,
+                      uint64_t utilisateurId,
+                      uint64_t entrepriseId,
+                      const std::string &action,
+                      const std::string &entite,
+                      uint64_t entiteId,
+                      const Json::Value &valeur)
+    {
+        app().getDbClient()->execSqlAsync(
+            "INSERT INTO AUDIT_LOG (utilisateur_id, entreprise_id, action, entite, entite_id, "
+            "nouvelle_valeur, adresse_ip) "
+            "VALUES (NULLIF(?, 0), NULLIF(?, 0), ?, ?, ?, ?, ?)",
+            [](const orm::Result &) {},
+            [](const orm::DrogonDbException &e)
+            { LOG_ERROR << "Audit : " << e.base().what(); },
+            utilisateurId, entrepriseId, action, entite, entiteId, enJson(valeur), req->peerAddr().toIp());
+    }
+} // namespace Outils
