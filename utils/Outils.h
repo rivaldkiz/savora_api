@@ -2,6 +2,8 @@
 #include <drogon/drogon.h>
 #include <json/json.h>
 #include <string>
+#include <algorithm>
+#include <vector>
 
 /**
  * Outils
@@ -129,4 +131,47 @@ namespace Outils
             { LOG_ERROR << "Audit : " << e.base().what(); },
             utilisateurId, entrepriseId, action, entite, entiteId, enJson(valeur), req->peerAddr().toIp());
     }
-} // namespace Outils
+
+    // Membre actif de l'entreprise pour l'utilisateur connecté
+    struct Membre
+    {
+        uint64_t id;      // MEMBRE_ENTREPRISE.id
+        std::string role; // ADMIN_ENTREPRISE, AGENT_SAV ou TECHNICIEN
+    };
+
+    // Vérifie que l'utilisateur connecté est membre actif de l'entreprise, avec un des rôles
+    // autorisés (n'importe lequel si la liste est vide), puis appelle suite(membre).
+    // Sinon, répond 403 : c'est ce qui isole les données des entreprises entre elles.
+    inline void avecMembre(const HttpRequestPtr &req,
+                           uint64_t entrepriseId,
+                           const std::vector<std::string> &rolesAutorises,
+                           const std::function<void(const HttpResponsePtr &)> &callback,
+                           const std::function<void(const Membre &)> &suite)
+    {
+        app().getDbClient()->execSqlAsync(
+            "SELECT m.id, m.role FROM MEMBRE_ENTREPRISE m "
+            "JOIN ENTREPRISE e ON e.id = m.entreprise_id "
+            "WHERE m.entreprise_id = ? AND m.utilisateur_id = ? AND m.statut = 'ACTIF' AND e.statut = 'ACTIF'",
+            [callback, suite, rolesAutorises](const orm::Result &r)
+            {
+                if (r.empty())
+                {
+                    callback(erreur(k403Forbidden, "Accès refusé à cette entreprise."));
+                    return;
+                }
+                Membre membre{r[0]["id"].as<uint64_t>(), r[0]["role"].as<std::string>()};
+                if (!rolesAutorises.empty() &&
+                    std::find(rolesAutorises.begin(), rolesAutorises.end(), membre.role) == rolesAutorises.end())
+                {
+                    callback(erreur(k403Forbidden, "Votre rôle ne permet pas cette action."));
+                    return;
+                }
+                suite(membre);
+            },
+            [callback](const orm::DrogonDbException &e)
+            { erreurServeur(callback, e); },
+            entrepriseId, idUtilisateur(req));
+    }
+}
+
+// namespace Outils

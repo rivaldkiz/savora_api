@@ -307,7 +307,7 @@ void TicketController::detail(const HttpRequestPtr &req,
             db->execSqlAsync(
                 "SELECT h.action, h.ancien_statut, h.nouveau_statut, h.created_at, u.nom "
                 "FROM HISTORIQUE_TICKET h JOIN UTILISATEUR u ON u.id = h.utilisateur_id "
-                "WHERE h.ticket_id = ? ORDER BY h.created_at, h.id",
+                "WHERE h.ticket_id = ? AND h.action <> 'NOTE_INTERNE' ORDER BY h.created_at, h.id",
                 [=](const orm::Result &rh)
                 {
                     Json::Value histo(Json::arrayValue);

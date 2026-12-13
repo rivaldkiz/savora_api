@@ -36,5 +36,7 @@
         "client_max_body_size": "10M"
     },
     "plugins": [],
-    "custom_config": {}
+    "custom_config": {
+        "simulation_paiement": true
+    }
 }

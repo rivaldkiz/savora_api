@@ -4,6 +4,9 @@
     <ClCompile Include="C:\Users\franc\Desktop\savora_api\main.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\AbonnementController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\AuthController.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -11,6 +14,18 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\ClientController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\EntrepriseController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\EntrepriseTicketController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\InterventionController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\MembreController.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\TicketController.cpp">

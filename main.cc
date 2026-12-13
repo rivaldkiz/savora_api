@@ -2,6 +2,7 @@
 #include <drogon/drogon.h>
 #include <set>
 #include <string_view>
+#include "utils/Taches.h"
 
 int main()
 {
@@ -57,6 +58,9 @@ int main()
                 resp->addCorsHeaders(req);
             }
         });
+    // Tâches quotidiennes (abonnements, garanties)
+    app.registerBeginningAdvice([]()
+                                { Taches::demarrer(); });
 
     app.loadConfigFile("config.json");
     app.run();
