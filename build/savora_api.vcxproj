@@ -87,7 +87,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/dev/vcpkg/installed/x64-windows/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -117,10 +117,10 @@
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -159,7 +159,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/dev/vcpkg/installed/x64-windows/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -190,10 +190,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -232,7 +232,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/dev/vcpkg/installed/x64-windows/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -263,10 +263,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -305,7 +305,7 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions) /external:I "C:/dev/vcpkg/installed/x64-windows/include"</AdditionalOptions>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -335,10 +335,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\franc\Desktop\savora_api;C:\Users\franc\Desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\franc\desktop\savora_api;C:\Users\franc\desktop\savora_api\models;C:\dev\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -376,11 +376,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ProjectReference>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\franc\Desktop\savora_api\CMakeLists.txt">
+    <CustomBuild Include="C:\Users\franc\desktop\savora_api\CMakeLists.txt">
       <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/franc/Desktop/savora_api/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/franc/desktop/savora_api/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/Desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -391,9 +391,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakePushCheckState.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceRuns.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindZLIB.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceRuns.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeCXXCompiler.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeRCCompiler.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeSystem.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-config-version.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-config.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonUtilities.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\FindBrotli.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\FindFilesystem.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\ParseAndAddDrogonTests.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-namespaced-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\openssl\vcpkg-cmake-wrapper.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets.cmake;C:\dev\vcpkg\installed\x64-windows\share\zlib\vcpkg-cmake-wrapper.cmake;C:\dev\vcpkg\scripts\buildsystems\vcpkg.cmake;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\franc\Desktop\savora_api\build\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/franc/Desktop/savora_api/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/franc/desktop/savora_api/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/Desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -404,9 +404,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakePushCheckState.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceRuns.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindZLIB.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceRuns.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeCXXCompiler.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeRCCompiler.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeSystem.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-config-version.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-config.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonUtilities.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\FindBrotli.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\FindFilesystem.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\ParseAndAddDrogonTests.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-namespaced-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\openssl\vcpkg-cmake-wrapper.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets.cmake;C:\dev\vcpkg\installed\x64-windows\share\zlib\vcpkg-cmake-wrapper.cmake;C:\dev\vcpkg\scripts\buildsystems\vcpkg.cmake;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\franc\Desktop\savora_api\build\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/franc/Desktop/savora_api/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/franc/desktop/savora_api/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/Desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -417,9 +417,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeDependentOption.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeFindDependencyMacro.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakePushCheckState.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckCXXSourceRuns.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckIncludeFileCXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CheckLibraryExists.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindThreads.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindZLIB.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckCommon.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CheckSourceRuns.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeCXXCompiler.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeRCCompiler.cmake;C:\Users\franc\Desktop\savora_api\build\CMakeFiles\4.5.0\CMakeSystem.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-config-version.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-config.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\c-ares\c-ares-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonTargets.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\DrogonUtilities.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\FindBrotli.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\FindFilesystem.cmake;C:\dev\vcpkg\installed\x64-windows\share\drogon\ParseAndAddDrogonTests.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-namespaced-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\openssl\vcpkg-cmake-wrapper.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorConfig.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorConfigVersion.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets-debug.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets-release.cmake;C:\dev\vcpkg\installed\x64-windows\share\trantor\TrantorTargets.cmake;C:\dev\vcpkg\installed\x64-windows\share\zlib\vcpkg-cmake-wrapper.cmake;C:\dev\vcpkg\scripts\buildsystems\vcpkg.cmake;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\franc\Desktop\savora_api\build\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/franc/Desktop/savora_api/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/franc/desktop/savora_api/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/Desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/franc/desktop/savora_api -BC:/Users/franc/Desktop/savora_api/build --check-stamp-file C:/Users/franc/Desktop/savora_api/build/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -433,35 +433,40 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\main.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\AbonnementController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\AuthController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\BienController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\ClientController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\EntrepriseController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\EntrepriseTicketController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\InterventionController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\MembreController.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\controllers\TicketController.cpp" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\filters\AuthFilter.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Abonnement.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Acquisition.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\AcquisitionLigne.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\ApiCredential.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\AuditLog.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\BienClient.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Entreprise.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Garantie.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\HistoriqueTicket.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Intervention.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\MembreEntreprise.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Notification.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\PaiementAbonnement.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\PlanAbonnement.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Produit.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Ticket.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\TicketCommentaire.cc" />
-    <ClCompile Include="C:\Users\franc\Desktop\savora_api\models\Utilisateur.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\main.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\AbonnementController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\AdminController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\AuthController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\BienController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\ClientController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseTicketController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\InterventionController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\MembreController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\ProduitController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\TableauDeBordController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\TicketController.cpp" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\VenteController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\filters\AdminFilter.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\filters\AuthFilter.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Abonnement.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Acquisition.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\AcquisitionLigne.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\ApiCredential.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\AuditLog.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\BienClient.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Entreprise.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Garantie.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\HistoriqueTicket.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Intervention.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\MembreEntreprise.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Notification.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\PaiementAbonnement.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\PlanAbonnement.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Produit.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Ticket.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\TicketCommentaire.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\models\Utilisateur.cc" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

@@ -16,6 +16,7 @@ public:
     ADD_METHOD_TO(TicketController::detail, "/api/v1/client/tickets/{1}", Get, "AuthFilter");
     ADD_METHOD_TO(TicketController::commenter, "/api/v1/client/tickets/{1}/commentaires", Post, "AuthFilter");
     ADD_METHOD_TO(TicketController::confirmer, "/api/v1/client/tickets/{1}/confirmer", Post, "AuthFilter");
+    ADD_METHOD_TO(TicketController::refuser, "/api/v1/client/tickets/{1}/refuser", Post, "AuthFilter");
     METHOD_LIST_END
 
     void liste(const HttpRequestPtr &req, std::function<void(const HttpResponsePtr &)> &&callback);
@@ -23,4 +24,5 @@ public:
     void detail(const HttpRequestPtr &req, std::function<void(const HttpResponsePtr &)> &&callback, uint64_t id);
     void commenter(const HttpRequestPtr &req, std::function<void(const HttpResponsePtr &)> &&callback, uint64_t id);
     void confirmer(const HttpRequestPtr &req, std::function<void(const HttpResponsePtr &)> &&callback, uint64_t id);
+    void refuser(const HttpRequestPtr &req, std::function<void(const HttpResponsePtr &)> &&callback, uint64_t id);
 };

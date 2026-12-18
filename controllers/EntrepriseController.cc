@@ -56,23 +56,19 @@ void EntrepriseController::creer(const HttpRequestPtr &req,
     auto erreurBd = [callback](const orm::DrogonDbException &e)
     { erreurServeur(callback, e); };
 
-    // 2) Pas deux entreprises du même nom pour le même administrateur
+    // 2) Une seule entreprise par compte pour le moment
     app().getDbClient()->execSqlAsync(
-        "SELECT e.id FROM ENTREPRISE e "
-        "JOIN MEMBRE_ENTREPRISE m ON m.entreprise_id = e.id "
-        "WHERE m.utilisateur_id = ? AND m.role = 'ADMIN_ENTREPRISE' AND LOWER(e.nom) = LOWER(?)",
+        "SELECT m.entreprise_id FROM MEMBRE_ENTREPRISE m "
+        "WHERE m.utilisateur_id = ? AND m.role = 'ADMIN_ENTREPRISE' LIMIT 1",
         [=](const orm::Result &r)
         {
             if (!r.empty())
             {
-                Json::Value e(Json::objectValue);
-                e["nom"] = "Vous avez déjà enregistré une entreprise portant ce nom.";
-                auto resp = erreurValidation(e);
-                resp->setStatusCode(k409Conflict);
-                callback(resp);
+                callback(erreur(k409Conflict,
+                                "Vous avez déjà enregistré une entreprise. "
+                                "Une seule entreprise par compte est autorisée pour le moment."));
                 return;
             }
-
             // 3) Transaction : entreprise + adhésion de l'administrateur + abonnement gratuit
             app().getDbClient()->newTransactionAsync([=](const std::shared_ptr<orm::Transaction> &trans)
                                                      {
@@ -131,12 +127,13 @@ void EntrepriseController::creer(const HttpRequestPtr &req,
                                         valeurAbonnement["statut"] = "ACTIF";
                                         audit(req, uid, entId, "ABONNEMENT_CREE", "ABONNEMENT", abonnementId, valeurAbonnement);
 
-                                        notifier(uid,
-                                                 "Entreprise enregistrée",
-                                                 nom + " est enregistrée. Vous en êtes l'administrateur ; le plan gratuit est activé.",
-                                                 "ENTREPRISE",
-                                                 "/entreprise/" + std::to_string(entId));
-
+                                        notifierEntreprise(uid,
+                                                            entId,
+                                                            "Entreprise enregistrée",
+                                                            nom + " est enregistrée. Vous en êtes l'administrateur ; le plan gratuit est activé.",
+                                                            "ENTREPRISE",
+                                                            "/entreprise/" + std::to_string(entId));
+                                        notifierAdminGeneral("Nouvelle entreprise", nom + " vient de s'enregistrer.", "ENTREPRISE", "/admin/entreprises");
                                         Json::Value corps;
                                         corps["message"] = "Entreprise créée.";
                                         corps["id"] = (Json::UInt64)entId;

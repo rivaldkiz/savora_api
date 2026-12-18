@@ -371,7 +371,7 @@ void InterventionController::planifier(const HttpRequestPtr &req,
                                              "INTERVENTION",
                                              "/mes-tickets/" + std::to_string(ticketId));
                                 if (techUserId != uid)
-                                    notifier(techUserId,
+                                    notifierEntreprise(techUserId, entrepriseId,
                                              "Intervention à réaliser",
                                              reference + " : " + type + " le " + dateLisible(debut) + ".",
                                              "INTERVENTION",
@@ -541,13 +541,13 @@ void InterventionController::modifier(const HttpRequestPtr &req,
                         if (reassigne)
                         {
                             if (cibleUserId != uid)
-                                notifier(cibleUserId,
+                                notifierEntreprise(cibleUserId, entrepriseId,
                                          "Intervention à réaliser",
                                          reference + " : " + type + " le " + dateLisible(debut) + ".",
                                          "INTERVENTION",
                                          lienIntervention(entrepriseId, interventionId));
                             if (ancienTechUser != uid)
-                                notifier(ancienTechUser,
+                                notifierEntreprise(ancienTechUser, entrepriseId,
                                          "Intervention retirée",
                                          "L'intervention « " + type + " » du ticket " + reference +
                                              " a été confiée à " + cibleNom + ".",
@@ -697,7 +697,7 @@ void InterventionController::changerStatut(const HttpRequestPtr &req,
                                 if (nouveau == "TERMINEE")
                                 {
                                     if (clientId != uid)
-                                        notifier(clientId,
+                                        notifierEntreprise(clientId, entrepriseId,
                                                  "Intervention terminée",
                                                  "L'intervention (" + type + ") sur votre ticket " + reference + " est terminée.",
                                                  "INTERVENTION",

@@ -423,12 +423,13 @@ void EntrepriseTicketController::affecter(const HttpRequestPtr &req,
                                         audit(req, uid, entrepriseId, "TICKET_AFFECTE", "TICKET", ticketId, valeur);
 
                                         if (cibleUserId != uid)
-                                            notifier(cibleUserId,
-                                                     "Ticket " + reference + " vous est affecté",
-                                                     "Un ticket vous a été confié.",
-                                                     "TICKET",
-                                                     "/entreprise/" + std::to_string(entrepriseId) + "/tickets/" +
-                                                         std::to_string(ticketId));
+                                            notifierEntreprise(cibleUserId,
+                                                                entrepriseId,
+                                                                "Ticket " + reference + " vous est affecté",
+                                                                "Un ticket vous a été confié.",
+                                                                "TICKET",
+                                                                "/entreprise/" + std::to_string(entrepriseId) + "/tickets/" +
+                                                                    std::to_string(ticketId));
                                         if (clientId != uid)
                                             notifier(clientId,
                                                      "Ticket " + reference + " pris en charge",
@@ -738,4 +739,188 @@ void EntrepriseTicketController::commenter(const HttpRequestPtr &req,
                     erreurTx,
                     ticketId, uid, contenu, visibilite);
             }); }); });
+}
+
+// ------------------------------------------------------------
+// POST /api/v1/entreprises/{id}/tickets/{ticketId}/cloturer
+// Clôture manuelle d'un ticket résolu (admin et agent SAV)
+// ------------------------------------------------------------
+void EntrepriseTicketController::cloturer(const HttpRequestPtr &req,
+                                          std::function<void(const HttpResponsePtr &)> &&callback,
+                                          uint64_t entrepriseId,
+                                          uint64_t ticketId)
+{
+    uint64_t uid = idUtilisateur(req);
+
+    avecMembre(req, entrepriseId, ROLES_SAV, callback, [=](const Membre &)
+               { chargerTicket(entrepriseId, ticketId, callback, [=](const orm::Row &t)
+                               {
+            std::string statut = t["statut"].as<std::string>();
+            std::string reference = t["reference"].as<std::string>();
+            uint64_t clientId = t["utilisateur_id"].as<uint64_t>();
+
+            if (statut != "RESOLU")
+            {
+                callback(erreur(k409Conflict, "Seul un ticket résolu peut être clôturé."));
+                return;
+            }
+
+            app().getDbClient()->newTransactionAsync([=](const std::shared_ptr<orm::Transaction> &trans) {
+                if (!trans)
+                {
+                    callback(erreur(k500InternalServerError, "Erreur serveur."));
+                    return;
+                }
+                auto erreurTx = [trans, callback](const orm::DrogonDbException &e) {
+                    trans->rollback();
+                    erreurServeur(callback, e);
+                };
+
+                trans->execSqlAsync(
+                    "UPDATE TICKET SET statut = 'CLOTURE', date_cloture = NOW() "
+                    "WHERE id = ? AND entreprise_id = ? AND statut = 'RESOLU'",
+                    [=](const orm::Result &res) {
+                        if (res.affectedRows() == 0)
+                        {
+                            trans->rollback();
+                            callback(erreur(k409Conflict, "Le ticket a changé entre-temps : rechargez la page."));
+                            return;
+                        }
+
+                        trans->execSqlAsync(
+                            "INSERT INTO HISTORIQUE_TICKET (ticket_id, utilisateur_id, action, "
+                            "ancien_statut, nouveau_statut, commentaire) "
+                            "VALUES (?, ?, 'CLOTURE_EQUIPE', 'RESOLU', 'CLOTURE', ?)",
+                            [=](const orm::Result &) {
+                                Json::Value valeur;
+                                valeur["reference"] = reference;
+                                valeur["par"] = "equipe";
+                                audit(req, uid, entrepriseId, "TICKET_CLOTURE", "TICKET", ticketId, valeur);
+
+                                if (clientId != uid)
+                                    notifier(clientId,
+                                             "Ticket " + reference + " clôturé",
+                                             "L'entreprise a clôturé votre ticket. Si le problème persiste, ouvrez un nouveau ticket.",
+                                             "TICKET_RESOLU",
+                                             "/mes-tickets/" + std::to_string(ticketId));
+                                notifierAutourDuTicket(entrepriseId,
+                                                       ticketId,
+                                                       uid,
+                                                       "Ticket " + reference + " clôturé",
+                                                       "Le ticket a été clôturé par l'équipe.",
+                                                       "TICKET_RESOLU",
+                                                       "/entreprise/" + std::to_string(entrepriseId) + "/tickets/" +
+                                                           std::to_string(ticketId));
+
+                                Json::Value corps;
+                                corps["message"] = "Ticket clôturé.";
+                                callback(HttpResponse::newHttpJsonResponse(corps));
+                            },
+                            erreurTx,
+                            ticketId, uid, "Clôturé par l'équipe");
+                    },
+                    erreurTx,
+                    ticketId, entrepriseId);
+            }); }); });
+}
+
+// ------------------------------------------------------------
+// POST /api/v1/entreprises/{id}/tickets/{ticketId}/categorie
+// Corps : { categorie }  (admin et agent SAV : correction de la qualification)
+// ------------------------------------------------------------
+static const std::vector<std::string> CATEGORIES_TICKET = {"Panne technique",
+                                                           "Défaut de fabrication",
+                                                           "Problème de fonctionnement",
+                                                           "Demande de réparation",
+                                                           "Demande de remplacement",
+                                                           "Réclamation commerciale",
+                                                           "Demande d'information"};
+
+void EntrepriseTicketController::changerCategorie(const HttpRequestPtr &req,
+                                                  std::function<void(const HttpResponsePtr &)> &&callback,
+                                                  uint64_t entrepriseId,
+                                                  uint64_t ticketId)
+{
+    auto json = req->getJsonObject();
+    if (!json)
+    {
+        callback(erreur(k400BadRequest, "Corps JSON invalide."));
+        return;
+    }
+
+    uint64_t uid = idUtilisateur(req);
+    std::string nouvelle = texte(*json, "categorie");
+    if (std::find(CATEGORIES_TICKET.begin(), CATEGORIES_TICKET.end(), nouvelle) == CATEGORIES_TICKET.end())
+    {
+        Json::Value e(Json::objectValue);
+        e["categorie"] = "Catégorie invalide.";
+        callback(erreurValidation(e));
+        return;
+    }
+
+    avecMembre(req, entrepriseId, ROLES_SAV, callback, [=](const Membre &)
+               { app().getDbClient()->execSqlAsync(
+                     "SELECT reference, categorie, statut FROM TICKET WHERE id = ? AND entreprise_id = ?",
+                     [=](const orm::Result &r)
+                     {
+                         if (r.empty())
+                         {
+                             callback(erreur(k404NotFound, "Ticket introuvable."));
+                             return;
+                         }
+                         std::string reference = r[0]["reference"].as<std::string>();
+                         std::string ancienne = r[0]["categorie"].as<std::string>();
+
+                         if (r[0]["statut"].as<std::string>() == "CLOTURE")
+                         {
+                             callback(erreur(k409Conflict, "Ce ticket est clôturé."));
+                             return;
+                         }
+                         if (ancienne == nouvelle)
+                         {
+                             Json::Value corps;
+                             corps["message"] = "La catégorie est déjà définie.";
+                             callback(HttpResponse::newHttpJsonResponse(corps));
+                             return;
+                         }
+
+                         app().getDbClient()->newTransactionAsync([=](const std::shared_ptr<orm::Transaction> &trans)
+                                                                  {
+                    if (!trans)
+                    {
+                        callback(erreur(k500InternalServerError, "Erreur serveur."));
+                        return;
+                    }
+                    auto erreurTx = [trans, callback](const orm::DrogonDbException &e) {
+                        trans->rollback();
+                        erreurServeur(callback, e);
+                    };
+
+                    trans->execSqlAsync(
+                        "UPDATE TICKET SET categorie = ? WHERE id = ? AND entreprise_id = ?",
+                        [=](const orm::Result &) {
+                            trans->execSqlAsync(
+                                "INSERT INTO HISTORIQUE_TICKET (ticket_id, utilisateur_id, action, "
+                                "ancien_statut, nouveau_statut, commentaire) "
+                                "VALUES (?, ?, 'CHANGEMENT_CATEGORIE', NULL, NULL, ?)",
+                                [=](const orm::Result &) {
+                                    Json::Value valeur;
+                                    valeur["reference"] = reference;
+                                    valeur["ancienne_categorie"] = ancienne;
+                                    valeur["nouvelle_categorie"] = nouvelle;
+                                    audit(req, uid, entrepriseId, "TICKET_CATEGORIE", "TICKET", ticketId, valeur);
+
+                                    Json::Value corps;
+                                    corps["message"] = "Catégorie mise à jour.";
+                                    callback(HttpResponse::newHttpJsonResponse(corps));
+                                },
+                                erreurTx,
+                                ticketId, uid, "Catégorie : " + ancienne + " → " + nouvelle);
+                        },
+                        erreurTx,
+                        nouvelle, ticketId, entrepriseId); });
+                     },
+                     [callback](const orm::DrogonDbException &e)
+                     { erreurServeur(callback, e); },
+                     ticketId, entrepriseId); });
 }

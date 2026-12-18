@@ -1,6 +1,7 @@
 #include "AuthController.h"
 #include <drogon/drogon.h>
 #include <regex>
+#include "../utils/Outils.h"
 
 using namespace drogon;
 
@@ -116,7 +117,7 @@ static void envoyerProfil(uint64_t userId,
 
             // Entreprises dont l'utilisateur est membre actif
             db->execSqlAsync(
-                "SELECT m.id, m.entreprise_id, e.nom AS entreprise_nom, m.role "
+                "SELECT m.id, m.entreprise_id, e.nom AS entreprise_nom, e.statut AS entreprise_statut, m.role "
                 "FROM MEMBRE_ENTREPRISE m "
                 "JOIN ENTREPRISE e ON e.id = m.entreprise_id "
                 "WHERE m.utilisateur_id = ? AND m.statut = 'ACTIF'",
@@ -129,6 +130,7 @@ static void envoyerProfil(uint64_t userId,
                         m["id"] = (Json::UInt64)ligne["id"].as<uint64_t>();
                         m["entreprise_id"] = (Json::UInt64)ligne["entreprise_id"].as<uint64_t>();
                         m["entreprise_nom"] = ligne["entreprise_nom"].as<std::string>();
+                        m["entreprise_statut"] = ligne["entreprise_statut"].as<std::string>(); // <-- la ligne manquante
                         m["role"] = ligne["role"].as<std::string>();
                         liste.append(m);
                     }
@@ -218,8 +220,11 @@ void AuthController::inscription(const HttpRequestPtr &req,
 
             db->execSqlAsync(
                 "INSERT INTO UTILISATEUR (nom, email, telephone, password) VALUES (?, ?, ?, ?)",
-                [callback](const orm::Result &res)
+                [callback, email](const orm::Result &res)
                 {
+                    // Les achats enregistrés avant l'inscription (même e-mail) rejoignent le compte
+                    Outils::rattacherAchats(res.insertId(), email);
+
                     Json::Value corps;
                     corps["message"] = "Compte créé avec succès.";
                     corps["id"] = (Json::UInt64)res.insertId();

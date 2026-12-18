@@ -440,26 +440,30 @@ void AbonnementController::payer(const HttpRequestPtr &req,
                                             activation["statut"] = "ACTIF";
                                             audit(req, uid, entrepriseId, "ABONNEMENT_ACTIVE", "ABONNEMENT", abonnementId, activation);
                                             message = "Paiement confirmé : le plan « " + planNom + " » est actif.";
-                                            notifier(uid, "Paiement confirmé", message, "ABONNEMENT", lienAbonnement(entrepriseId));
+                                            notifierEntreprise(uid, entrepriseId, "Paiement confirmé", message, "ABONNEMENT", lienAbonnement(entrepriseId));
+                                            notifierAdminGeneral("Paiement d'abonnement",
+                                                                planNom + " : " + std::to_string(static_cast<long long>(montant)) + " " + devise + " (simulation).",
+                                                                "ABONNEMENT",
+                                                                "/admin/paiements");
                                         }
                                         else if (resultat == "ANNULE")
                                         {
                                             audit(req, uid, entrepriseId, "PAIEMENT_ANNULE", "PAIEMENT_ABONNEMENT", paiementId, valeur);
                                             message = "Paiement annulé. Vous pouvez réessayer.";
-                                            notifier(uid, "Paiement annulé", message, "ABONNEMENT", lienAbonnement(entrepriseId));
+                                            notifierEntreprise(uid, entrepriseId, "Paiement annulé", message, "ABONNEMENT", lienAbonnement(entrepriseId));
                                         }
                                         else if (resultat == "REJET")
                                         {
                                             audit(req, uid, entrepriseId, "PAIEMENT_REJETE", "PAIEMENT_ABONNEMENT", paiementId, valeur);
                                             message = "Paiement rejeté : la réponse du prestataire ne correspond pas à la demande (" +
                                                       raison + "). Rien n'a été activé.";
-                                            notifier(uid, "Paiement rejeté", message, "ABONNEMENT", lienAbonnement(entrepriseId));
+                                            notifierEntreprise(uid, entrepriseId, "Paiement rejeté", message, "ABONNEMENT", lienAbonnement(entrepriseId));
                                         }
                                         else
                                         {
                                             audit(req, uid, entrepriseId, "PAIEMENT_ECHOUE", "PAIEMENT_ABONNEMENT", paiementId, valeur);
                                             message = "Paiement refusé : " + rep["message"].asString();
-                                            notifier(uid, "Paiement échoué", message, "ABONNEMENT", lienAbonnement(entrepriseId));
+                                            notifierEntreprise(uid, entrepriseId, "Paiement échoué", message, "ABONNEMENT", lienAbonnement(entrepriseId));
                                         }
 
                                         Json::Value corps;

@@ -193,10 +193,11 @@ void TicketController::creer(const HttpRequestPtr &req,
                                              "TICKET",
                                              "/mes-tickets/" + std::to_string(ticketId));
                                     notifierEquipe(entId,
-                                                   uid,
-                                                   "Nouveau ticket " + reference,
-                                                   "Un client a ouvert un ticket : " + titre,
-                                                   "TICKET");
+                                                    uid,
+                                                    "Nouveau ticket " + reference,
+                                                    "Un client a ouvert un ticket : " + titre,
+                                                    "TICKET",
+                                                    "/entreprise/" + std::to_string(entId) + "/tickets/" + std::to_string(ticketId));
 
                                     Json::Value corps;
                                     corps["message"] = "Ticket créé.";
@@ -461,11 +462,13 @@ void TicketController::commenter(const HttpRequestPtr &req,
                                 valeur["commentaire_id"] = (Json::UInt64)commentaireId;
                                 audit(req, uid, entId, "TICKET_COMMENTE", "TICKET", id, valeur);
 
-                                notifierEquipe(entId,
-                                               uid,
-                                               "Nouveau commentaire sur " + reference,
-                                               "Le client a ajouté un commentaire au ticket.",
-                                               "TICKET");
+                                notifierAutourDuTicket(entId,
+                                                        id,
+                                                        uid,
+                                                        "Nouveau message sur " + reference,
+                                                        "Le client a ajouté un message au ticket.",
+                                                        "TICKET",
+                                                        "/entreprise/" + std::to_string(entId) + "/tickets/" + std::to_string(id));
 
                                 Json::Value corps;
                                 corps["message"] = "Commentaire ajouté.";
@@ -552,11 +555,13 @@ void TicketController::confirmer(const HttpRequestPtr &req,
                                 valeur["nouveau_statut"] = "CLOTURE";
                                 audit(req, uid, entId, "TICKET_CLOTURE", "TICKET", id, valeur);
 
-                                notifierEquipe(entId,
-                                               uid,
-                                               "Ticket " + reference + " clôturé",
-                                               "Le client a confirmé la résolution.",
-                                               "TICKET_RESOLU");
+                                notifierAutourDuTicket(entId,
+                                                        id,
+                                                        uid,
+                                                        "Ticket " + reference + " clôturé",
+                                                        "Le client a confirmé la résolution.",
+                                                        "TICKET_RESOLU",
+                                                        "/entreprise/" + std::to_string(entId) + "/tickets/" + std::to_string(id));
                                 notifier(uid,
                                          "Ticket " + reference + " clôturé",
                                          "Merci, votre réclamation est clôturée.",
@@ -574,5 +579,117 @@ void TicketController::confirmer(const HttpRequestPtr &req,
                     id); });
         },
         erreurBd,
+        id, uid);
+}
+
+// ------------------------------------------------------------
+// POST /api/v1/client/tickets/{id}/refuser
+// Corps : { motif }
+// Le client indique que le problème n'est pas résolu : le ticket est rouvert.
+// ------------------------------------------------------------
+void TicketController::refuser(const HttpRequestPtr &req,
+                               std::function<void(const HttpResponsePtr &)> &&callback,
+                               uint64_t id)
+{
+    auto json = req->getJsonObject();
+    if (!json)
+    {
+        callback(erreur(k400BadRequest, "Corps JSON invalide."));
+        return;
+    }
+
+    uint64_t uid = idUtilisateur(req);
+    std::string motif = texte(*json, "motif");
+    if (motif.empty() || motif.size() > 2000)
+    {
+        Json::Value e(Json::objectValue);
+        e["motif"] = motif.empty() ? "Expliquez en quelques mots ce qui n'est pas réglé." : "Le message est trop long.";
+        callback(erreurValidation(e));
+        return;
+    }
+
+    app().getDbClient()->execSqlAsync(
+        "SELECT entreprise_id, statut, reference FROM TICKET WHERE id = ? AND utilisateur_id = ?",
+        [=](const orm::Result &r)
+        {
+            if (r.empty())
+            {
+                callback(erreur(k404NotFound, "Ticket introuvable."));
+                return;
+            }
+            if (r[0]["statut"].as<std::string>() != "RESOLU")
+            {
+                callback(erreur(k409Conflict, "Ce ticket n'est pas en attente de confirmation."));
+                return;
+            }
+
+            uint64_t entId = r[0]["entreprise_id"].as<uint64_t>();
+            std::string reference = r[0]["reference"].as<std::string>();
+
+            // Transaction : ticket rouvert + message du client + historique
+            app().getDbClient()->newTransactionAsync([=](const std::shared_ptr<orm::Transaction> &trans)
+                                                     {
+                if (!trans)
+                {
+                    callback(erreur(k500InternalServerError, "Erreur serveur."));
+                    return;
+                }
+                auto erreurTx = [trans, callback](const orm::DrogonDbException &e) {
+                    trans->rollback();
+                    erreurServeur(callback, e);
+                };
+
+                trans->execSqlAsync(
+                    "UPDATE TICKET SET statut = 'EN_COURS', date_resolution = NULL "
+                    "WHERE id = ? AND utilisateur_id = ? AND statut = 'RESOLU'",
+                    [=](const orm::Result &res) {
+                        if (res.affectedRows() == 0)
+                        {
+                            trans->rollback();
+                            callback(erreur(k409Conflict, "Le ticket a changé entre-temps : rechargez la page."));
+                            return;
+                        }
+
+                        trans->execSqlAsync(
+                            "INSERT INTO TICKET_COMMENTAIRE (ticket_id, utilisateur_id, contenu, visibilite) "
+                            "VALUES (?, ?, ?, 'PUBLIQUE')",
+                            [=](const orm::Result &rc) {
+                                uint64_t commentaireId = rc.insertId();
+
+                                trans->execSqlAsync(
+                                    "INSERT INTO HISTORIQUE_TICKET (ticket_id, utilisateur_id, action, "
+                                    "ancien_statut, nouveau_statut, commentaire) "
+                                    "VALUES (?, ?, 'RESOLUTION_REFUSEE', 'RESOLU', 'EN_COURS', "
+                                    "'Résolution refusée par le client')",
+                                    [=](const orm::Result &) {
+                                        Json::Value valeur;
+                                        valeur["reference"] = reference;
+                                        valeur["commentaire_id"] = (Json::UInt64)commentaireId;
+                                        valeur["ancien_statut"] = "RESOLU";
+                                        valeur["nouveau_statut"] = "EN_COURS";
+                                        audit(req, uid, entId, "TICKET_RESOLUTION_REFUSEE", "TICKET", id, valeur);
+
+                                        notifierAutourDuTicket(
+                                            entId, id, uid,
+                                            "Résolution refusée sur " + reference,
+                                            "Le client indique que le problème n'est pas réglé : le ticket est rouvert.",
+                                            "TICKET",
+                                            "/entreprise/" + std::to_string(entId) + "/tickets/" + std::to_string(id));
+
+                                        Json::Value corps;
+                                        corps["message"] = "Le ticket est rouvert : l'entreprise a été prévenue.";
+                                        callback(HttpResponse::newHttpJsonResponse(corps));
+                                    },
+                                    erreurTx,
+                                    id, uid);
+                            },
+                            erreurTx,
+                            id, uid, motif);
+                    },
+                    erreurTx,
+                    id, uid); });
+        },
+        [callback](const orm::DrogonDbException &e)
+        { erreurServeur(callback, e); },
         id, uid);
 }

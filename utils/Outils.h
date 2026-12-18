@@ -78,6 +78,7 @@ namespace Outils
     }
 
     // Notification pour un utilisateur
+    // Notification de l'espace CLIENT d'un utilisateur (entreprise_id vide)
     inline void notifier(uint64_t utilisateurId,
                          const std::string &titre,
                          const std::string &message,
@@ -85,15 +86,32 @@ namespace Outils
                          const std::string &lien = "")
     {
         app().getDbClient()->execSqlAsync(
-            "INSERT INTO NOTIFICATION (utilisateur_id, titre, message, type, lien) "
-            "VALUES (?, ?, ?, ?, NULLIF(?, ''))",
+            "INSERT INTO NOTIFICATION (utilisateur_id, entreprise_id, titre, message, type, lien) "
+            "VALUES (?, NULL, ?, ?, ?, NULLIF(?, ''))",
             [](const orm::Result &) {},
             [](const orm::DrogonDbException &e)
             { LOG_ERROR << "Notification : " << e.base().what(); },
             utilisateurId, titre, message, type, lien);
     }
 
-    // Notification pour l'équipe SAV d'une entreprise (admins et agents actifs)
+    // Notification de l'espace d'une ENTREPRISE (visible seulement quand l'utilisateur est dans cet espace)
+    inline void notifierEntreprise(uint64_t utilisateurId,
+                                   uint64_t entrepriseId,
+                                   const std::string &titre,
+                                   const std::string &message,
+                                   const std::string &type,
+                                   const std::string &lien = "")
+    {
+        app().getDbClient()->execSqlAsync(
+            "INSERT INTO NOTIFICATION (utilisateur_id, entreprise_id, titre, message, type, lien) "
+            "VALUES (?, ?, ?, ?, ?, NULLIF(?, ''))",
+            [](const orm::Result &) {},
+            [](const orm::DrogonDbException &e)
+            { LOG_ERROR << "Notification entreprise : " << e.base().what(); },
+            utilisateurId, entrepriseId, titre, message, type, lien);
+    }
+
+    // Notification pour l'équipe SAV d'une entreprise (admins et agents actifs), dans l'espace entreprise
     inline void notifierEquipe(uint64_t entrepriseId,
                                uint64_t exclureUtilisateurId,
                                const std::string &titre,
@@ -102,17 +120,39 @@ namespace Outils
                                const std::string &lien = "")
     {
         app().getDbClient()->execSqlAsync(
-            "INSERT INTO NOTIFICATION (utilisateur_id, titre, message, type, lien) "
-            "SELECT m.utilisateur_id, ?, ?, ?, NULLIF(?, '') "
+            "INSERT INTO NOTIFICATION (utilisateur_id, entreprise_id, titre, message, type, lien) "
+            "SELECT m.utilisateur_id, ?, ?, ?, ?, NULLIF(?, '') "
             "FROM MEMBRE_ENTREPRISE m "
             "WHERE m.entreprise_id = ? AND m.statut = 'ACTIF' "
             "AND m.role IN ('ADMIN_ENTREPRISE', 'AGENT_SAV') AND m.utilisateur_id <> ?",
             [](const orm::Result &) {},
             [](const orm::DrogonDbException &e)
             { LOG_ERROR << "Notification équipe : " << e.base().what(); },
-            titre, message, type, lien, entrepriseId, exclureUtilisateurId);
+            entrepriseId, titre, message, type, lien, entrepriseId, exclureUtilisateurId);
     }
 
+    // Notification autour d'un ticket : admins, agents, membre affecté et techniciens ayant une intervention dessus
+    inline void notifierAutourDuTicket(uint64_t entrepriseId,
+                                       uint64_t ticketId,
+                                       uint64_t exclureUtilisateurId,
+                                       const std::string &titre,
+                                       const std::string &message,
+                                       const std::string &type,
+                                       const std::string &lien = "")
+    {
+        app().getDbClient()->execSqlAsync(
+            "INSERT INTO NOTIFICATION (utilisateur_id, entreprise_id, titre, message, type, lien) "
+            "SELECT DISTINCT m.utilisateur_id, ?, ?, ?, ?, NULLIF(?, '') "
+            "FROM MEMBRE_ENTREPRISE m "
+            "WHERE m.entreprise_id = ? AND m.statut = 'ACTIF' AND m.utilisateur_id <> ? "
+            "AND (m.role IN ('ADMIN_ENTREPRISE', 'AGENT_SAV') "
+            "     OR m.id IN (SELECT t.membre_assigne_id FROM TICKET t WHERE t.id = ?) "
+            "     OR m.id IN (SELECT i.technicien_id FROM INTERVENTION i WHERE i.ticket_id = ?))",
+            [](const orm::Result &) {},
+            [](const orm::DrogonDbException &e)
+            { LOG_ERROR << "Notification ticket : " << e.base().what(); },
+            entrepriseId, titre, message, type, lien, entrepriseId, exclureUtilisateurId, ticketId, ticketId);
+    }
     // Journal d'audit (entrepriseId = 0 si l'action n'est liée à aucune entreprise)
     inline void audit(const HttpRequestPtr &req,
                       uint64_t utilisateurId,
@@ -171,6 +211,70 @@ namespace Outils
             [callback](const orm::DrogonDbException &e)
             { erreurServeur(callback, e); },
             entrepriseId, idUtilisateur(req));
+    }
+    // Rattache à un nouveau compte les achats enregistrés avant son inscription (même adresse e-mail)
+    inline void rattacherAchats(uint64_t utilisateurId, const std::string &email)
+    {
+        auto db = app().getDbClient();
+        auto erreurBd = [](const orm::DrogonDbException &e)
+        { LOG_ERROR << "Rattachement des achats : " << e.base().what(); };
+
+        // 1) Audit des ventes qui vont être rattachées (avant de les modifier)
+        db->execSqlAsync(
+            "INSERT INTO AUDIT_LOG (utilisateur_id, entreprise_id, action, entite, entite_id) "
+            "SELECT ?, a.entreprise_id, 'ACQUISITION_RATTACHEE', 'ACQUISITION', a.id "
+            "FROM ACQUISITION a WHERE a.utilisateur_id IS NULL AND LOWER(a.client_email) = LOWER(?)",
+            [=](const orm::Result &)
+            {
+                // 2) Les ventes
+                db->execSqlAsync(
+                    "UPDATE ACQUISITION SET utilisateur_id = ? "
+                    "WHERE utilisateur_id IS NULL AND LOWER(client_email) = LOWER(?)",
+                    [=](const orm::Result &ra)
+                    {
+                        if (ra.affectedRows() == 0)
+                            return;
+                        // 3) Les biens de ces ventes
+                        db->execSqlAsync(
+                            "UPDATE BIEN_CLIENT b "
+                            "JOIN ACQUISITION_LIGNE al ON al.id = b.acquisition_ligne_id "
+                            "JOIN ACQUISITION a ON a.id = al.acquisition_id "
+                            "SET b.utilisateur_id = ? WHERE b.utilisateur_id IS NULL AND a.utilisateur_id = ?",
+                            [=](const orm::Result &rb)
+                            {
+                                if (rb.affectedRows() == 0)
+                                    return;
+                                notifier(utilisateurId,
+                                         "Vos achats ont été retrouvés",
+                                         std::to_string(rb.affectedRows()) +
+                                             " bien(s) enregistré(s) à votre adresse e-mail ont été ajoutés à votre espace.",
+                                         "BIEN",
+                                         "/mes-biens");
+                            },
+                            erreurBd,
+                            utilisateurId, utilisateurId);
+                    },
+                    erreurBd,
+                    utilisateurId, email);
+            },
+            erreurBd,
+            utilisateurId, email);
+    }
+
+    // Notification pour l'administrateur général (espace de l'entreprise SAVora)
+    inline void notifierAdminGeneral(const std::string &titre,
+                                     const std::string &message,
+                                     const std::string &type,
+                                     const std::string &lien = "")
+    {
+        app().getDbClient()->execSqlAsync(
+            "INSERT INTO NOTIFICATION (utilisateur_id, entreprise_id, titre, message, type, lien) "
+            "SELECT m.utilisateur_id, m.entreprise_id, ?, ?, ?, NULLIF(?, '') FROM MEMBRE_ENTREPRISE m "
+            "WHERE m.role = 'ADMIN_GENERAL' AND m.statut = 'ACTIF'",
+            [](const orm::Result &) {},
+            [](const orm::DrogonDbException &e)
+            { LOG_ERROR << "Notification admin : " << e.base().what(); },
+            titre, message, type, lien);
     }
 }
 

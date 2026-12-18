@@ -227,7 +227,8 @@ void MembreController::ajouter(const HttpRequestPtr &req,
                         valeur["reactivation"] = membreExistant != 0;
                         audit(req, uid, entrepriseId, "MEMBRE_AJOUTE", "MEMBRE_ENTREPRISE", membreId, valeur);
 
-                        notifier(cibleUserId,
+                        notifierEntreprise(cibleUserId, 
+                                 entrepriseId,
                                  "Vous avez rejoint " + entNom,
                                  "Vous êtes " + libelleRole(role) + " de l'entreprise " + entNom + ".",
                                  "ENTREPRISE",
@@ -328,11 +329,11 @@ void MembreController::changerRole(const HttpRequestPtr &req,
                                  valeur["nouveau_role"] = nouveauRole;
                                  audit(req, uid, entrepriseId, "MEMBRE_ROLE", "MEMBRE_ENTREPRISE", membreId, valeur);
 
-                                 notifier(cibleUserId,
-                                          "Votre rôle a changé",
-                                          "Vous êtes maintenant " + libelleRole(nouveauRole) + ".",
-                                          "ENTREPRISE",
-                                          "/entreprise/" + std::to_string(entrepriseId));
+                                 notifierEntreprise(cibleUserId, entrepriseId,
+                                                    "Votre rôle a changé",
+                                                    "Vous êtes maintenant " + libelleRole(nouveauRole) + ".",
+                                                    "ENTREPRISE",
+                                                    "/entreprise/" + std::to_string(entrepriseId));
 
                                  Json::Value corps;
                                  corps["message"] = cibleNom + " est maintenant " + libelleRole(nouveauRole) + ".";
@@ -378,8 +379,9 @@ void MembreController::changerStatut(const HttpRequestPtr &req,
         auto erreurBd = [callback](const orm::DrogonDbException &e) { erreurServeur(callback, e); };
 
         app().getDbClient()->execSqlAsync(
-            "SELECT m.role, m.statut, m.utilisateur_id, u.nom FROM MEMBRE_ENTREPRISE m "
-            "JOIN UTILISATEUR u ON u.id = m.utilisateur_id WHERE m.id = ? AND m.entreprise_id = ?",
+                        "SELECT m.role, m.statut, m.utilisateur_id, u.nom, e.nom AS entreprise_nom FROM MEMBRE_ENTREPRISE m "
+                        "JOIN UTILISATEUR u ON u.id = m.utilisateur_id "
+                        "JOIN ENTREPRISE e ON e.id = m.entreprise_id WHERE m.id = ? AND m.entreprise_id = ?",
             [=](const orm::Result &r) {
                 if (r.empty())
                 {
@@ -390,6 +392,7 @@ void MembreController::changerStatut(const HttpRequestPtr &req,
                 std::string statutActuel = r[0]["statut"].as<std::string>();
                 uint64_t cibleUserId = r[0]["utilisateur_id"].as<uint64_t>();
                 std::string cibleNom = r[0]["nom"].as<std::string>();
+                std::string entNom = r[0]["entreprise"].as<std::string>();
 
                 if (role == "ADMIN_ENTREPRISE")
                 {
@@ -473,7 +476,7 @@ void MembreController::changerStatut(const HttpRequestPtr &req,
                                             valeur["role"] = role;
                                             valeur["tickets_remis_a_traiter"] = (Json::Int64)remis;
                                             audit(req, uid, entrepriseId, "MEMBRE_DESACTIVE", "MEMBRE_ENTREPRISE", membreId, valeur);
-                                            notifier(cibleUserId,
+                                            notifierEntreprise(cibleUserId, entrepriseId,
                                                      "Accès retiré",
                                                      "Votre accès à l'espace entreprise a été désactivé.",
                                                      "ENTREPRISE");

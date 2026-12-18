@@ -59,6 +59,15 @@ static Json::Value garantieEnJson(const orm::Row &ligne)
     return g;
 }
 
+// Espace demandé : 0 = espace client, sinon identifiant de l'entreprise (paramètre ?entreprise=)
+static uint64_t espaceDemande(const HttpRequestPtr &req)
+{
+    const std::string valeur = req->getParameter("entreprise");
+    if (valeur.empty() || valeur.size() > 18 || valeur.find_first_not_of("0123456789") != std::string::npos)
+        return 0;
+    return std::stoull(valeur);
+}
+
 // ------------------------------------------------------------
 // GET /api/v1/client/stats
 // ------------------------------------------------------------
@@ -149,11 +158,12 @@ void ClientController::notifications(const HttpRequestPtr &req,
                                      std::function<void(const HttpResponsePtr &)> &&callback)
 {
     uint64_t uid = idUtilisateur(req);
+    uint64_t espace = espaceDemande(req);
 
     app().getDbClient()->execSqlAsync(
         "SELECT id, titre, message, type, lien, lu, created_at "
-        "FROM NOTIFICATION WHERE utilisateur_id = ? "
-        "ORDER BY created_at DESC, id DESC LIMIT 50",
+        "FROM NOTIFICATION WHERE utilisateur_id = ? AND entreprise_id <=> NULLIF(?, 0) "
+        "ORDER BY created_at DESC, id DESC LIMIT 100",
         [callback](const orm::Result &r)
         {
             Json::Value liste(Json::arrayValue);
@@ -175,7 +185,7 @@ void ClientController::notifications(const HttpRequestPtr &req,
         },
         [callback](const orm::DrogonDbException &e)
         { erreurServeur(callback, e); },
-        uid);
+        uid, espace);
 }
 
 // ------------------------------------------------------------
@@ -185,10 +195,11 @@ void ClientController::toutMarquerLu(const HttpRequestPtr &req,
                                      std::function<void(const HttpResponsePtr &)> &&callback)
 {
     uint64_t uid = idUtilisateur(req);
+    uint64_t espace = espaceDemande(req);
 
     app().getDbClient()->execSqlAsync(
         "UPDATE NOTIFICATION SET lu = TRUE, date_lecture = NOW() "
-        "WHERE utilisateur_id = ? AND lu = FALSE",
+        "WHERE utilisateur_id = ? AND lu = FALSE AND entreprise_id <=> NULLIF(?, 0)",
         [callback](const orm::Result &)
         {
             Json::Value corps;
@@ -197,7 +208,7 @@ void ClientController::toutMarquerLu(const HttpRequestPtr &req,
         },
         [callback](const orm::DrogonDbException &e)
         { erreurServeur(callback, e); },
-        uid);
+        uid, espace);
 }
 
 // ------------------------------------------------------------
