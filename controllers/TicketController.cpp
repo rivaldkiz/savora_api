@@ -50,7 +50,7 @@ void TicketController::liste(const HttpRequestPtr &req,
 
     app().getDbClient()->execSqlAsync(
         "SELECT t.id, t.reference, t.categorie, t.titre, t.statut, t.priorite, t.created_at, "
-        "       e.nom AS entreprise_nom, al.nom_produit AS bien_nom, u.nom AS agent_nom, "
+        "       e.nom AS entreprise_nom, al.nom_produit AS bien_nom, u.nom AS agent_nom, u.photo AS agent_photo, "
         "       (SELECT MIN(i.date_debut) FROM INTERVENTION i "
         "         WHERE i.ticket_id = t.id AND i.statut IN ('PLANIFIEE', 'EN_COURS') "
         "           AND i.date_debut >= NOW()) AS prochaine_intervention "
@@ -78,6 +78,7 @@ void TicketController::liste(const HttpRequestPtr &req,
                 t["entreprise_nom"] = l["entreprise_nom"].as<std::string>();
                 t["bien_nom"] = texteOuNull(l, "bien_nom");
                 t["agent_nom"] = texteOuNull(l, "agent_nom");
+                t["agent_photo"] = texteOuNull(l, "agent_photo");
                 t["prochaine_intervention"] = texteOuNull(l, "prochaine_intervention");
                 liste.append(t);
             }
