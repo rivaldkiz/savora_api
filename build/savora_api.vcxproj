@@ -440,10 +440,12 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\BienController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\ClientController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseParametresController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseTicketController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\InterventionController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\MembreController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\ProduitController.cc" />
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\ProfilController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\TableauDeBordController.cc" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\TicketController.cpp" />
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\VenteController.cc" />

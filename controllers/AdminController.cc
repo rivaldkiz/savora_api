@@ -621,7 +621,7 @@ void AdminController::paiements(const HttpRequestPtr &req, std::function<void(co
 void AdminController::utilisateurs(const HttpRequestPtr &req, std::function<void(const HttpResponsePtr &)> &&callback)
 {
     app().getDbClient()->execSqlAsync(
-        "SELECT u.id, u.nom, u.email, u.telephone, u.statut, u.created_at, "
+        "SELECT u.id, u.nom, u.email, u.telephone, u.statut, u.photo, u.created_at, "
         " (SELECT COUNT(*) FROM MEMBRE_ENTREPRISE m WHERE m.utilisateur_id = u.id AND m.statut = 'ACTIF' "
         "   AND m.role <> 'ADMIN_GENERAL') AS entreprises, "
         " EXISTS (SELECT 1 FROM MEMBRE_ENTREPRISE m WHERE m.utilisateur_id = u.id AND m.role = 'ADMIN_GENERAL') AS est_admin_general "
@@ -637,6 +637,7 @@ void AdminController::utilisateurs(const HttpRequestPtr &req, std::function<void
                 e["email"] = l["email"].as<std::string>();
                 e["telephone"] = texteOuNull(l, "telephone");
                 e["statut"] = l["statut"].as<std::string>();
+                e["photo"] = texteOuNull(l, "photo");
                 e["created_at"] = l["created_at"].as<std::string>();
                 e["entreprises"] = (Json::Int64)l["entreprises"].as<int64_t>();
                 e["est_admin_general"] = l["est_admin_general"].as<int>() != 0;

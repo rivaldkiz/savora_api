@@ -99,7 +99,7 @@ static void envoyerProfil(uint64_t userId,
     };
 
     db->execSqlAsync(
-        "SELECT id, nom, email, telephone, est_client FROM UTILISATEUR WHERE id = ?",
+        "SELECT id, nom, email, telephone, photo, est_client FROM UTILISATEUR WHERE id = ?",
         [=](const orm::Result &users)
         {
             if (users.empty())
@@ -114,10 +114,11 @@ static void envoyerProfil(uint64_t userId,
             utilisateur["email"] = users[0]["email"].as<std::string>();
             utilisateur["telephone"] = users[0]["telephone"].as<std::string>();
             utilisateur["est_client"] = users[0]["est_client"].as<int>() != 0;
+            utilisateur["photo"] = users[0]["photo"].isNull() ? Json::Value() : Json::Value(users[0]["photo"].as<std::string>());
 
             // Entreprises dont l'utilisateur est membre actif
             db->execSqlAsync(
-                "SELECT m.id, m.entreprise_id, e.nom AS entreprise_nom, e.statut AS entreprise_statut, m.role "
+                "SELECT m.id, m.entreprise_id, e.nom AS entreprise_nom, e.statut AS entreprise_statut, e.logo AS entreprise_logo, m.role "
                 "FROM MEMBRE_ENTREPRISE m "
                 "JOIN ENTREPRISE e ON e.id = m.entreprise_id "
                 "WHERE m.utilisateur_id = ? AND m.statut = 'ACTIF'",
@@ -132,6 +133,7 @@ static void envoyerProfil(uint64_t userId,
                         m["entreprise_nom"] = ligne["entreprise_nom"].as<std::string>();
                         m["entreprise_statut"] = ligne["entreprise_statut"].as<std::string>(); // <-- la ligne manquante
                         m["role"] = ligne["role"].as<std::string>();
+                        m["entreprise_logo"] = ligne["entreprise_logo"].isNull() ? Json::Value() : Json::Value(ligne["entreprise_logo"].as<std::string>());
                         liste.append(m);
                     }
 

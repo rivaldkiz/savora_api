@@ -22,6 +22,9 @@
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseController.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseParametresController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\EntrepriseTicketController.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -32,6 +35,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\ProduitController.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\ProfilController.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="C:\Users\franc\desktop\savora_api\controllers\TableauDeBordController.cc">

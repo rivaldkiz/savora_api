@@ -86,7 +86,7 @@ void MembreController::liste(const HttpRequestPtr &req,
         auto erreurBd = [callback](const orm::DrogonDbException &e) { erreurServeur(callback, e); };
 
         db->execSqlAsync(
-            "SELECT m.id, m.role, m.statut, m.date_adhesion, u.nom, u.email, u.telephone, "
+            "SELECT m.id, m.role, m.statut, m.date_adhesion, u.nom, u.email, u.photo, u.telephone, "
             "       (m.utilisateur_id = ?) AS est_moi, "
             "       (SELECT COUNT(*) FROM TICKET t WHERE t.membre_assigne_id = m.id "
             "         AND t.statut IN ('OUVERT', 'EN_COURS', 'EN_ATTENTE_CLIENT')) AS tickets_en_cours "
@@ -106,6 +106,8 @@ void MembreController::liste(const HttpRequestPtr &req,
                     m["telephone"] = texteOuNull(l, "telephone");
                     m["role"] = l["role"].as<std::string>();
                     m["statut"] = l["statut"].as<std::string>();
+                    // m["photo"] = texteOuNull(l, "photo");
+                    m["photo"] = l["photo"].isNull() ? Json::Value() : Json::Value(l["photo"].as<std::string>());
                     m["date_adhesion"] = texteOuNull(l, "date_adhesion");
                     m["est_moi"] = l["est_moi"].as<int>() != 0;
                     m["tickets_en_cours"] = (Json::Int64)l["tickets_en_cours"].as<int64_t>();

@@ -328,7 +328,7 @@ static const std::string SQL_INTERVENTIONS_SEMAINE =
     "ORDER BY i.date_debut LIMIT 8";
 
 static const std::string SQL_EQUIPE =
-    "SELECT m.id, m.role, u.nom, "
+    "SELECT m.id, m.role, u.nom, u.photo, "
     " (SELECT COUNT(*) FROM TICKET t WHERE t.membre_assigne_id = m.id "
     "   AND t.statut IN ('EN_COURS', 'EN_ATTENTE_CLIENT')) AS en_cours, "
     " (SELECT COUNT(*) FROM TICKET t WHERE t.membre_assigne_id = m.id "
@@ -391,6 +391,7 @@ static Json::Value equipeEnJson(const orm::Result &r)
         e["nom"] = l["nom"].as<std::string>();
         e["role"] = l["role"].as<std::string>();
         e["en_cours"] = (Json::Int64)l["en_cours"].as<int64_t>();
+        e["photo"] = l["photo"].isNull() ? Json::Value() : Json::Value(l["photo"].as<std::string>());
         e["resolus_30j"] = (Json::Int64)l["resolus_30j"].as<int64_t>();
         e["interventions_a_venir"] = (Json::Int64)l["interventions_a_venir"].as<int64_t>();
         e["interventions_terminees"] = (Json::Int64)l["interventions_terminees"].as<int64_t>();
